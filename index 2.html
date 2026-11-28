@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fahima Mubarak Ahmed El-neaima | Electrical Engineer and Teacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7F8; --surface:#FFFFFF; --ink:#13242E; --muted:#4D6270; --line:#CBD6DC;
+  --teal:#0B7A85; --amber:#B97A00; --on-teal:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Public Sans",Arial,Helvetica,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#16252E; --ink:#E7EFF2; --muted:#A3B6C0; --line:#2C414D;
+    --teal:#4FC3CE; --amber:#E9B44C; --on-teal:#0F1A21; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A21; --surface:#16252E; --ink:#E7EFF2; --muted:#A3B6C0; --line:#2C414D;
+  --teal:#4FC3CE; --amber:#E9B44C; --on-teal:#0F1A21; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.name{color:var(--muted);font-weight:500;margin:0 0 .75rem}
+.lede{font-size:1.2rem;color:var(--muted);margin:1rem 0 1.5rem}
+.cta{display:inline-block;background:var(--teal);color:var(--on-teal);padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600}
+.bench{margin:2.5rem 0 0}
+.bench svg{width:100%;height:auto;display:block}
+.bench .wire{stroke:var(--ink);stroke-width:2;fill:none}
+.bench .node{fill:var(--surface);stroke:var(--teal);stroke-width:2.5}
+.bench .node.mid{stroke:var(--amber)}
+.bench text{fill:var(--ink);font-family:var(--body);font-size:13px}
+.bench .t{font-family:var(--head);font-size:15px;font-weight:600}
+.bench .s{fill:var(--muted)}
+section{margin-top:3.5rem}
+.tl{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.75rem 1rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.25rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--teal)}
+.tl .when{color:var(--muted);font-size:.95rem;margin:0 0 .15rem}
+.tl .where{color:var(--muted);margin:0 0 .5rem}
+.tl ul{margin:0;padding-left:1.1rem}
+.tl li li{padding:0 0 .25rem;position:static}
+.tl li li::before{content:none}
+dl{margin:0}
+dt{font-weight:600;margin-top:1.1rem}
+dd{margin:.15rem 0 0;color:var(--muted)}
+.certs{margin:0;padding-left:1.1rem}
+.certs li{margin-bottom:.4rem}
+.certs span{color:var(--muted)}
+.sim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.stats{display:flex;gap:2rem;margin-bottom:.5rem}
+.stats .k{display:block;color:var(--muted);font-size:.85rem}
+.stats strong{font:700 1.5rem var(--head)}
+#chart{width:100%;height:auto;display:block}
+#chart text{fill:var(--muted);font:11px var(--body)}
+.ctl{display:grid;gap:.75rem;margin-top:.75rem}
+.ctl label{display:grid;gap:.2rem;font-size:.95rem}
+.ctl input{width:100%;accent-color:var(--teal)}
+.btns{display:flex;gap:.5rem}
+.btns button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.5rem 1rem;font:inherit;cursor:pointer}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0}
+.flow li{border:1px solid var(--line);border-radius:6px;padding:.35rem .6rem;font-size:.9rem}
+.flow li+li::before{content:"\2192";margin-right:.4rem;color:var(--muted)}
+.flow li.on{background:var(--amber);color:#13242E;border-color:var(--amber)}
+.note{color:var(--muted);font-size:.9rem;margin-top:.75rem}
+.proj{margin-top:2rem}
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">Fahima Mubarak Ahmed El-neaima</p>
+    <h1>Electrical engineer and teacher, building practical skills in both.</h1>
+    <p class="lede">B.Sc. Honours in Electrical Engineering (Control), 2026. I bring hands-on engineering training and classroom teaching experience to every project I take on.</p>
+    <a class="cta" href="mailto:fahima.moba@gmail.com">Email me</a>
+
+    <figure class="bench" aria-label="Diagram joining engineering and teaching experience through practical skills">
+      <svg viewBox="0 0 640 170" role="img">
+        <path class="wire" d="M70 60 H250 M390 60 H570"/>
+        <circle class="node" cx="70" cy="60" r="22"/>
+        <circle class="node mid" cx="320" cy="60" r="26"/>
+        <circle class="node" cx="570" cy="60" r="22"/>
+        <text class="t" x="70" y="110" text-anchor="middle">Engineering</text>
+        <text class="s" x="70" y="132" text-anchor="middle">Transformer stations</text>
+        <text class="s" x="70" y="150" text-anchor="middle">AutoCAD, SketchUp</text>
+        <text class="t" x="320" y="110" text-anchor="middle">Practical skills</text>
+        <text class="s" x="320" y="132" text-anchor="middle">Where the two meet</text>
+        <text class="t" x="570" y="110" text-anchor="middle">Teaching</text>
+        <text class="s" x="570" y="132" text-anchor="middle">Cambridge Primary Maths</text>
+        <text class="s" x="570" y="150" text-anchor="middle">Term plans, worksheets</text>
+      </svg>
+    </figure>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I trained at a transformer station and at an airport’s electrical maintenance section, where I worked on fault repair, load calculation and standby generators. I draw in AutoCAD.</p>
+    <p>For the past two years I have also worked inside schools: first in academic administration and supervision, now as a Maths teacher. I know how a term plan, a worksheet and a classroom actually run, and I like turning technical ideas into practical, step-by-step learning.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li>
+        <h3>Math Teacher, previously Academic Office Assistant</h3>
+        <p class="where">Excellence Junior School</p>
+        <p class="when">May 2026 to present</p>
+        <ul>
+          <li>Teach Cambridge Primary Mathematics to 48 students in Grade 2 and Grade 3 classes.</li>
+          <li>Started in the academic office, supporting about 200 students, before moving into teaching.</li>
+          <li>Prepare term plans and worksheets, with separate model answers.</li>
+          <li>Track student notebooks and workbooks across three classes.</li>
+          <li>Organised a knockout chess tournament across grade divisions.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Transport Supervisor, Classroom Supervisor, Academic Administration</h3>
+        <p class="where">Dr. Abu Dhar Al-Kouda Schools</p>
+        <p class="when">November 2024 to May 2026</p>
+        <ul>
+          <li>Supervised student transport and classroom activity.</li>
+          <li>Academically supervised 150 students and supported the school’s academic administration.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Electrical Engineering Trainee</h3>
+        <p class="where">Al Mahadia Transforming Station</p>
+        <p class="when">February 2024</p>
+        <ul>
+          <li>Assisted with transformer maintenance and carried out load calculations.</li>
+          <li>Studied grid and equipment protection under NEC and IEC principles.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Electrical Engineering Trainee</h3>
+        <p class="where">Khartoum International Airport, and Sudanese Electricity Distribution Company</p>
+        <p class="when">2019</p>
+        <ul>
+          <li>Repaired faults and supported periodic maintenance in the airport’s electrical office, and helped supervise standby generators.</li>
+          <li>Joined field technicians on customer fault repairs.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="project">
+    <h2>Projects</h2>
+    <h3>Graduation project: central air conditioning</h3>
+    <p>My graduation project covered what a central air conditioning system is, how it developed, its electrical circuit, and how a temperature sensor lets it run automatically. I carried out the project’s calculations and wrote the Arduino code for the automatic control. The simulation below shows the control idea: a sensor reads the room, a controller compares it with the set temperature, and a contactor switches the compressor on and off.</p>
+    <div class="sim">
+      <div class="stats"><div><span class="k">Room temperature</span><strong id="tv">32.0 °C</strong></div><div><span class="k">Compressor</span><strong id="cs" aria-live="polite">OFF</strong></div></div>
+      <svg id="chart" viewBox="0 0 600 200" role="img" aria-label="Room temperature over time compared with the set temperature band"></svg>
+      <div class="ctl">
+        <label>Set temperature: <output id="o1">24</output> °C<input type="range" id="sp" min="20" max="28" step="0.5" value="24"></label>
+        <label>Switching band (hysteresis): <output id="o2">1</output> °C<input type="range" id="hy" min="0.5" max="3" step="0.5" value="1"></label>
+        <label>Outdoor temperature: <output id="o3">40</output> °C<input type="range" id="ot" min="30" max="48" step="1" value="40"></label>
+        <div class="btns"><button id="pp" type="button">Pause</button><button id="rs" type="button">Reset</button></div>
+      </div>
+      <ol class="flow" aria-label="Control chain"><li>Temperature sensor</li><li>Controller</li><li>Contactor</li><li id="cb">Compressor and fan</li></ol>
+    </div>
+    <p class="note">Illustrative simulation built for this portfolio to show the control principle. The numbers are not measurements from the project.</p>
+    <div class="proj">
+      <h3>Basic electrical circuits lab: sample experiments</h3>
+      <p>Four low-voltage experiments for students: Ohm’s law, resistors in series and parallel, an LED with a current-limiting resistor, and a thermistor temperature sensor. Includes a student manual, a teacher guide with model answers, and a marking guide.</p>
+    </div>
+    <div class="proj">
+      <h3>Student notebook and workbook tracker</h3>
+      <p>An Excel tracker with one sheet per class (Grade 2 boys, Grade 3 boys and Grade 3 girls) for following student notebooks and workbooks.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Engineering</dt>
+      <dd>Fault diagnosis and maintenance, load calculation, protection fundamentals, generator supervision</dd>
+      <dt>Design and software</dt>
+      <dd>AutoCAD, SketchUp, Arduino programming, Primavera, Python (basic), Microsoft Office, Google Sheets</dd>
+      <dt>Teaching and curriculum</dt>
+      <dd>Cambridge Primary Maths, term and lesson planning, worksheets and model answers, classroom management</dd>
+      <dt>Languages</dt>
+      <dd>Arabic (native), English (C1)</dd>
+    </dl>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li>Foundations of Teaching for Learning: Being a Teacher <span>Commonwealth Education Trust, 2026</span></li>
+      <li>ChatGPT for Teachers in Education <span>Packt, 2026</span></li>
+      <li>Solar Energy Basics <span>State University of New York, 2026</span></li>
+      
+      <li>PMP Certification: Exam and Project Management Foundations <span>Pearson, 2026</span></li>
+      <li>Conflict Management Essentials <span>Starweaver, 2025</span></li>
+      <li>Customer Engagement and Relationship <span>Microsoft, 2026</span></li>
+      <li>Product Development using AutoCAD <span>Coursera Project Network, 2026</span></li>
+      <li>Introduction to Python <span>Coursera, 2025</span></li>
+      <li>SketchUp: How to Start Modelling Simple 3D Objects <span>Coursera, 2026</span></li>
+      <li>Managing Projects <span>RedR UK, 2019</span></li>
+      <li>Report Writing and Proposal Writing <span>RedR UK, 2018</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Khartoum, Sudan. Open to relocate to the Gulf. <a href="mailto:fahima.moba@gmail.com">fahima.moba@gmail.com</a></p>
+  </footer>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sp=$("sp"),hy=$("hy"),ot=$("ot"),ch=$("chart"),N=600,T,on,data,run=true;
+function reset(){T=32;on=false;data=[]}
+function ym(v){return 180-(Math.min(40,Math.max(20,v))-20)/20*160}
+function xm(i){return 36+i/(N-1)*548}
+function draw(){
+ var s=+sp.value,h=+hy.value,g="",v;
+ for(v=20;v<=40;v+=5){g+='<line x1="36" x2="584" y1="'+ym(v)+'" y2="'+ym(v)+'" stroke="var(--line)"/><text x="30" y="'+(ym(v)+4)+'" text-anchor="end">'+v+'</text>';}
+ g+='<rect x="36" width="548" y="'+ym(s+h/2)+'" height="'+(ym(s-h/2)-ym(s+h/2))+'" fill="var(--teal)" opacity=".18"/>';
+ g+='<line x1="36" x2="584" y1="'+ym(s)+'" y2="'+ym(s)+'" stroke="var(--teal)" stroke-dasharray="5 4"/>';
+ var off=N-data.length;
+ var p=data.map(function(d,i){return xm(i+off).toFixed(1)+","+ym(d).toFixed(1)}).join(" ");
+ g+='<polyline fill="none" stroke="var(--amber)" stroke-width="2.5" points="'+p+'"/>';
+ g+='<text x="584" y="196" text-anchor="end">last 60 minutes</text>';
+ ch.innerHTML=g;
+ $("tv").textContent=T.toFixed(1)+" \u00b0C";
+ $("cs").textContent=on?"ON":"OFF";
+ $("cb").classList.toggle("on",on);
+}
+function step(){
+ var s=+sp.value,h=+hy.value,o=+ot.value;
+ if(T>=s+h/2)on=true;else if(T<=s-h/2)on=false;
+ T+=(0.02*(o-T)-(on?0.8:0))*0.1;
+ data.push(T);if(data.length>N)data.shift();
+}
+[["sp","o1"],["hy","o2"],["ot","o3"]].forEach(function(a){
+ $(a[0]).addEventListener("input",function(){$(a[1]).textContent=this.value;draw();});
+});
+$("pp").addEventListener("click",function(){run=!run;this.textContent=run?"Pause":"Resume";});
+$("rs").addEventListener("click",function(){reset();draw();});
+reset();for(var i=0;i<400;i++)step();draw();
+setInterval(function(){if(run){step();draw();}},100);
+})();
+</script>
+</body>
+</html>
